@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <title>Travel Map - 自动播放区域涂色</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>
+    html, body { height: 100%; margin: 0; }
+    #map { width: 100%; height: 100%; }
+    .year-label {
+      position: absolute;
+      top: 20px;
+      right: 40px;
+      background: rgba(0,0,0,0.6);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 18px;
+      z-index: 999;
+      font-family: "Microsoft YaHei", sans-serif;
+    }
+  </style>
+</head>
+<body>
+  <div id="map"></div>
+  <div id="year-label" class="year-label">加载中...</div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+  async function initMap() {
+    const map = L.map('map').setView([30, 110], 4);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 10,
+      attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    // 载入地理边界数据
+    const geoRes = await fetch('data/geoBoundaries-CHN-ADM2.geojson');
+    if (!geoRes.ok) throw new Error(`GeoJSON: ${geoRes.status}`);
+    const geoData = await geoRes.json();
+    const regions = new Map(geoData.features.map(feature => [feature.properties.shapeName, feature]));
+
+    // 载入地点数据
+    const placeRes = await fetch('data/places.json');
+    if (!placeRes.ok) throw new Error(`Places: ${placeRes.status}`);
+    const places = await placeRes.json();
+    places.sort((a, b) => (a.year || 0) - (b.year || 0));
+
+    const yearLabel = document.getElementById("year-label");
+    let i = 0;
+
+    function highlightPlace(place) {
+      if (!place) return;
+      yearLabel.textContent = `${place.year || "未知"}`;
+
+      const region = place.type === "region" ? regions.get(place.code) : undefined;
+      if (region) {
+        const color = `hsl(${(i * 45) % 360}, 70%, 60%)`;
+        const layer = L.geoJSON(region, {
+          style: { color: "#333", weight: 1, fillColor: color, fillOpacity: 0.5 }
+        }).addTo(map);
+        layer.bindPopup(`<b>${place.name}</b>`);
+        map.flyToBounds(layer.getBounds(), { maxZoom: 7, padding: [24, 24], duration: 2 });
+      } else if (Number.isFinite(place.lat) && Number.isFinite(place.lng)) {
+        map.flyTo([place.lat, place.lng], 5, { duration: 2 });
+        const marker = L.circleMarker([place.lat, place.lng], {
+          radius: 6,
+          color: "#FF6F61",
+          fillColor: "#FF6F61",
+          fillOpacity: 0.9
+        }).addTo(map);
+        marker.bindPopup(`<b>${place.name}</b><br>${place.note || ""}`);
+      }
+    }
+
+    // 自动播放动画
+    function autoPlay() {
+      if (i >= places.length) {
+        yearLabel.textContent = "播放结束";
+        return;
+      }
+      const place = places[i];
+      highlightPlace(place);
+      i++;
+      setTimeout(autoPlay, 3000);
+    }
+
+    autoPlay();
+  }
+
+  initMap().catch(error => {
+    document.getElementById("year-label").textContent = "地图加载失败";
+    console.error(error);
+  });
+  </script>
+</body>
+</html>
