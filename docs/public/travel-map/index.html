@@ -1,98 +1,189 @@
-<!DOCTYPE html>
-<html lang="zh">
+<!doctype html>
+<html lang="zh-CN">
 <head>
-  <meta charset="UTF-8" />
-  <title>Travel Map - 自动播放区域涂色</title>
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>旅行地图</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <style>
-    html, body { height: 100%; margin: 0; }
-    #map { width: 100%; height: 100%; }
-    .year-label {
-      position: absolute;
-      top: 20px;
-      right: 40px;
-      background: rgba(0,0,0,0.6);
-      color: #fff;
-      padding: 8px 14px;
-      border-radius: 8px;
-      font-size: 18px;
-      z-index: 999;
-      font-family: "Microsoft YaHei", sans-serif;
+    body { margin: 0; background: #f3f7fa; color: #17242f; font: 1rem/1.5 system-ui, sans-serif; }
+    #map { height: 100vh; height: 100dvh; }
+    .panel {
+      position: absolute; z-index: 1000; top: 1rem; right: 1rem;
+      width: min(25rem, calc(100% - 5rem)); box-sizing: border-box;
+      max-height: calc(100% - 2rem); overflow: auto; padding: 1rem;
+      border-radius: .75rem; background: #fff; box-shadow: 0 4px 24px #17242f33;
     }
+    h1, h2, p { margin: 0 0 .5rem; }
+    h1 { font-size: 1.25rem; }
+    h2 { font-size: 1rem; }
+    p:last-child { margin-bottom: 0; }
+    #overview { height: clamp(9rem, 28vh, 14rem); margin: .75rem 0; border-radius: .5rem; }
+    button { font: inherit; padding: .35rem .8rem; color: white; background: #204e69; border: 0; border-radius: .35rem; cursor: pointer; }
   </style>
 </head>
 <body>
-  <div id="map"></div>
-  <div id="year-label" class="year-label">加载中...</div>
-
+  <div id="map" aria-label="旅行地图"></div>
+  <section class="panel" aria-labelledby="place-name">
+    <h1 id="place-name" aria-live="polite">加载地图中…</h1>
+    <p id="place-detail"></p>
+    <button id="show-overview" type="button" hidden>查看总览</button>
+    <section id="summary" hidden>
+      <p id="coverage-date"></p>
+      <p id="totals"></p>
+      <h2>足迹总览</h2>
+      <div id="overview" role="img" aria-label="已到访地区高亮与地点标记的地图缩略图"></div>
+      <button id="replay" type="button">重新播放</button>
+    </section>
+  </section>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script>
-  async function initMap() {
-    const map = L.map('map').setView([30, 110], 4);
+    const heading = document.getElementById('place-name');
+    const detail = document.getElementById('place-detail');
+    const summary = document.getElementById('summary');
+    const livePlaces = 'https://raw.githubusercontent.com/jymfignt/repository1/main/travel-map-main/data/places.json';
 
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxZoom: 10,
-      attribution: '&copy; OpenStreetMap contributors'
-    }).addTo(map);
-
-    // 载入地理边界数据
-    const geoRes = await fetch('data/geoBoundaries-CHN-ADM2.geojson');
-    if (!geoRes.ok) throw new Error(`GeoJSON: ${geoRes.status}`);
-    const geoData = await geoRes.json();
-    const regions = new Map(geoData.features.map(feature => [feature.properties.shapeName, feature]));
-
-    // 载入地点数据
-    const placeRes = await fetch('data/places.json');
-    if (!placeRes.ok) throw new Error(`Places: ${placeRes.status}`);
-    const places = await placeRes.json();
-    places.sort((a, b) => (a.year || 0) - (b.year || 0));
-
-    const yearLabel = document.getElementById("year-label");
-    let i = 0;
-
-    function highlightPlace(place) {
-      if (!place) return;
-      yearLabel.textContent = `${place.year || "未知"}`;
-
-      const region = place.type === "region" ? regions.get(place.code) : undefined;
-      if (region) {
-        const color = `hsl(${(i * 45) % 360}, 70%, 60%)`;
-        const layer = L.geoJSON(region, {
-          style: { color: "#333", weight: 1, fillColor: color, fillOpacity: 0.5 }
-        }).addTo(map);
-        layer.bindPopup(`<b>${place.name}</b>`);
-        map.flyToBounds(layer.getBounds(), { maxZoom: 7, padding: [24, 24], duration: 2 });
-      } else if (Number.isFinite(place.lat) && Number.isFinite(place.lng)) {
-        map.flyTo([place.lat, place.lng], 5, { duration: 2 });
-        const marker = L.circleMarker([place.lat, place.lng], {
-          radius: 6,
-          color: "#FF6F61",
-          fillColor: "#FF6F61",
-          fillOpacity: 0.9
-        }).addTo(map);
-        marker.bindPopup(`<b>${place.name}</b><br>${place.note || ""}`);
-      }
+    async function readJson(url, options) {
+      const response = await fetch(url, options);
+      if (!response.ok) throw new Error(response.status + ' ' + url);
+      return response.json();
     }
 
-    // 自动播放动画
-    function autoPlay() {
-      if (i >= places.length) {
-        yearLabel.textContent = "播放结束";
-        return;
-      }
-      const place = places[i];
-      highlightPlace(place);
-      i++;
-      setTimeout(autoPlay, 3000);
+    function dateOf(place) {
+      if (place.date) return place.date;
+      if (!place.year) return '';
+      const [year, month] = String(place.year).split('.');
+      return month ? year + '-' + month.padStart(2, '0') : year;
     }
 
-    autoPlay();
-  }
+    function dateLabel(date) {
+      if (!date) return '日期未记录';
+      const [year, month, day] = date.split('-');
+      return year + '年' + (month ? Number(month) + '月' : '') + (day ? Number(day) + '日' : '');
+    }
 
-  initMap().catch(error => {
-    document.getElementById("year-label").textContent = "地图加载失败";
-    console.error(error);
-  });
+    function addTiles(map) {
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 10,
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+      }).addTo(map);
+    }
+
+    async function initMap() {
+      const map = L.map('map').setView([30, 110], 4);
+      addTiles(map);
+      const [boundaries, records] = await Promise.all([
+        readJson('data/geoBoundaries-CHN-ADM2.geojson'),
+        readJson(livePlaces, { cache: 'no-cache' })
+      ]);
+      const places = records.slice().sort((a, b) => (dateOf(a) || '9999').localeCompare(dateOf(b) || '9999'));
+      const regions = new Map(boundaries.features.map(feature => [feature.properties.shapeName, feature]));
+      const playbackLayers = L.featureGroup().addTo(map);
+      let overview;
+      let nextStop;
+      const overviewButton = document.getElementById('show-overview');
+
+      function drawPlace(place, group) {
+        const region = place.type === 'region' && regions.get(place.code);
+        let layer;
+        if (region) {
+          layer = L.geoJSON(region, {
+            style: { color: '#145774', weight: 1.5, fillColor: '#21a1b3', fillOpacity: 0.55 }
+          });
+        } else if (Number.isFinite(place.lat) && Number.isFinite(place.lng)) {
+          layer = L.circleMarker([place.lat, place.lng], {
+            radius: 5, color: '#a63024', fillColor: '#ed6553', fillOpacity: 0.95
+          });
+        }
+        if (!layer) return;
+        const popup = document.createElement('div');
+        popup.textContent = [place.name, place.note].filter(Boolean).join(' · ');
+        return layer.bindPopup(popup).addTo(group);
+      }
+
+      function showSummary() {
+        clearTimeout(nextStop);
+        overviewButton.hidden = true;
+        heading.textContent = '旅行足迹总览';
+        detail.textContent = '';
+        const countries = new Set();
+        const provinces = new Set();
+        const cities = new Set();
+        for (const place of places) {
+          if (!place.country) continue;
+          countries.add(place.country);
+          if (place.country === '中国') {
+            for (const province of [place.province, ...(place.provinces || [])]) {
+              if (province) provinces.add(province);
+            }
+          }
+          for (const city of place.cities || [place.city]) {
+            if (city) cities.add([place.country, place.province || '', city].join('/'));
+          }
+        }
+        const lastDate = places.map(dateOf).filter(Boolean).at(-1);
+        document.getElementById('coverage-date').textContent = lastDate
+          ? '最新有日期的足迹：' + dateLabel(lastDate)
+          : '暂无带日期的足迹';
+        document.getElementById('totals').textContent =
+          countries.size + ' 个国家 · 中国 ' + provinces.size + ' 个省级地区 · ' + cities.size + ' 个已记录城市';
+        summary.hidden = false;
+        if (!overview) {
+          overview = L.map('overview', { zoomControl: false, dragging: false, scrollWheelZoom: false,
+            doubleClickZoom: false, boxZoom: false, touchZoom: false, keyboard: false });
+          addTiles(overview);
+        }
+        overview.invalidateSize();
+        const allLayers = L.featureGroup().addTo(overview);
+        playbackLayers.clearLayers();
+        for (const place of places) {
+          drawPlace(place, allLayers);
+          drawPlace(place, playbackLayers);
+        }
+        const bounds = allLayers.getBounds();
+        if (bounds.isValid()) {
+          overview.fitBounds(bounds, { padding: [12, 12], maxZoom: 6 });
+          map.fitBounds(bounds, { paddingTopLeft: [20, 20], paddingBottomRight: [20, 20], maxZoom: 7 });
+        } else {
+          overview.setView([30, 110], 2);
+        }
+      }
+
+      function play(index) {
+        if (index >= places.length) {
+          showSummary();
+          return;
+        }
+        const place = places[index];
+        heading.textContent = place.name;
+        detail.textContent = [dateLabel(dateOf(place)), place.note].filter(Boolean).join(' · ');
+        const layer = drawPlace(place, playbackLayers);
+        if (layer?.getBounds) {
+          map.flyToBounds(layer.getBounds(), { maxZoom: 7, padding: [24, 24], duration: 1.6 });
+        } else if (layer) {
+          map.flyTo(layer.getLatLng(), 5, { duration: 1.6 });
+        }
+        nextStop = setTimeout(() => play(index + 1), 3000);
+      }
+
+      overviewButton.addEventListener('click', showSummary);
+      document.getElementById('replay').addEventListener('click', () => {
+        overview.remove();
+        overview = undefined;
+        summary.hidden = true;
+        overviewButton.hidden = false;
+        playbackLayers.clearLayers();
+        play(0);
+      });
+      overviewButton.hidden = !places.length;
+      play(0);
+    }
+
+    initMap().catch(error => {
+      heading.textContent = '地图数据加载失败';
+      detail.textContent = '请刷新页面重试。';
+      console.error(error);
+    });
   </script>
 </body>
 </html>
