@@ -16,7 +16,7 @@ outline: deep
 
 ## 正在学习
 
-[查看学习方向与公开练习](./learning)，包括 Git 分支、多人游戏状态同步和 Vue 交互状态。
+[查看学习方向与公开练习](./learning)，近期方向包括 Fortran 转 Python、NetCDF 数据处理、预报结果对照验证和 OSSU 计算机科学课程。
 
 ## 技术笔记
 

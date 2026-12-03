@@ -4,9 +4,31 @@ title: 正在学习
 
 # 正在学习
 
-这里记录正在探索的技术问题，也收录过去自学时留下的练习。下面的学习方向从 [repository1](https://github.com/jymfignt/repository1) 里的公开材料整理而来。
+## 近期学习
 
-## 学习方向
+### Fortran 转 Python
+
+沿着旧程序的数据读取、插值计算和结果写出逐段迁移。阅读 Fortran 实现时，重点记下数组下标、维度顺序和边界处理，再用小规模样例检查 Python 实现是否延续了这些约定。
+
+### NetCDF 数据处理
+
+练习读取网格变量和坐标，区分起报时间、预报时效与有效时间。写出文件后重新读回，核对经纬度、时间轴、单位和缺测标记。
+
+### 预报结果的对照验证
+
+以总云量为例，固定输入和预报时效，按时间与网格坐标对齐两套输出。先核对缺测位置，再统计有效格点上的最大误差和超差位置。若最终结果有偏差，就逐段对照中间结果，定位差异最早出现的环节。
+
+[阅读数值迁移对照验证笔记](./fortran-python-validation)
+
+### OSSU 计算机科学自学路线
+
+最近 fork 了 OSSU 的 computer-science 课程路线，用它梳理编程、数学和计算机系统的学习顺序。
+
+[我的 fork](https://github.com/jymfignt/computer-science) · [OSSU 上游课程](https://github.com/ossu/computer-science)
+
+## 以往自学练习
+
+这些练习来自 [repository1](https://github.com/jymfignt/repository1)。
 
 ### Git 分支与提交历史
 
@@ -26,7 +48,6 @@ title: 正在学习
 
 [查看理想工作模拟器](https://github.com/jymfignt/repository1/tree/main/game_starting-2D--main)
 
-## 其他自学练习
+### C++ 迷宫游戏
 
-- [C++ 迷宫游戏](https://github.com/jymfignt/repository1/tree/main/Cplus_game-main)记录了屏幕坐标与迷宫坐标的映射、移动边界和路径显示遇到的问题。
-- [PDF 图片图库生成器](https://github.com/jymfignt/repository1/tree/main/pdfAbstractImages-main)练习用 Poppler 批量提取 PDF 中的图片，再生成可在 Obsidian 中浏览的 Markdown 索引。
+[C++ 迷宫游戏](https://github.com/jymfignt/repository1/tree/main/Cplus_game-main)记录了屏幕坐标与迷宫坐标的映射、移动边界和路径显示遇到的问题。

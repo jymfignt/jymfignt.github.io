@@ -62,3 +62,4 @@ outline: deep
 
 - [CityHub 本地生活服务平台](./cityhub) · 优惠券秒杀、热点缓存与异步订单处理
 - [创作工坊 Writing Arena](./writing-arena) · Obsidian 灵感存档与论文研读插件
+- [PDF 图片图库生成器](https://github.com/jymfignt/repository1/tree/main/pdfAbstractImages-main) · 使用 Poppler 提取图片，再用 R 生成适合在 Obsidian 中浏览的 Markdown 图库索引
