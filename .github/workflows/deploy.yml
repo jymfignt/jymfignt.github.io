@@ -30,7 +30,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: jymfignt/repository1
-          ref: 35ee52bf63fa140b5a49b300689df006c626b4eb
+          ref: d055c9fbd0449392d45aec287da6c66d18d72773
           path: simulator-source
           persist-credentials: false
       - name: Build simulator for its Pages path
