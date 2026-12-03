@@ -30,13 +30,14 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: jymfignt/repository1
-          ref: 7b59afd6c60db1ff57086aefe08c81d2460dec22
+          ref: 35ee52bf63fa140b5a49b300689df006c626b4eb
           path: simulator-source
           persist-credentials: false
       - name: Build simulator for its Pages path
         working-directory: simulator-source/game_starting-2D--main
         run: |
           npm ci
+          npm test
           npm run build -- --base /job-simulator/
       - name: Add simulator to Pages artifact
         run: |
