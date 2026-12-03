@@ -5,13 +5,38 @@ outline: deep
 
 # 📖 读书与小说记录
 
-| 书名 | 封面 | 作者 | 阅读媒介 | 当前状态 / 评分 |
-| :--- |:--- | :--- | :--- | :--- |
-| **半小时讲透第一性原理（轻思维）** |![封面](https://cdn.weread.qq.com/weread/cover/1/cpplatform_uajqymzfl9zyfcdgwbwnrk/t6_cpplatform_uajqymzfl9zyfcdgwbwnrk1775202839.jpg)  | 樊中恺 | 微信读书| 已读 / ⭐⭐⭐ |
-| **万千微尘纷坠心田：文学阅读的生命化** |![封面](https://cdn.weread.qq.com/weread/cover/94/cpplatform_e7ndufxuhppjnvvwdcwftl/t6_cpplatform_e7ndufxuhppjnvvwdcwftl1777261952.jpg)|  张秋子 | 微信读书| 已读 / ⭐⭐⭐⭐ |
-| **动物农场** |![封面](https://cdn.weread.qq.com/weread/cover/86/cpplatform_e1wvnlkxez6bq6ucipa9oy/t6_cpplatform_e1wvnlkxez6bq6ucipa9oy1762742145.jpg)| 【英】乔治·奥威尔 | 微信读书| 已读 / ⭐⭐⭐⭐ |
-| **平面国** |![封面](https://cdn.weread.qq.com/weread/cover/76/YueWen_33617657/t6_YueWen_33617657.jpg)| 埃德温·艾勃特 | 微信读书| 已读 / ⭐⭐⭐⭐ |
-| **莎乐美** |![封面](https://wfqqreader-1252317822.image.myqcloud.com/cover/603/31855603/t6_31855603.jpg)| 爱尔兰 王尔德 | 微信读书| 已读 / ⭐⭐⭐ |
+<ul class="book-grid" aria-label="书单">
+  <li>
+    <img src="https://cdn.weread.qq.com/weread/cover/1/cpplatform_uajqymzfl9zyfcdgwbwnrk/t6_cpplatform_uajqymzfl9zyfcdgwbwnrk1775202839.jpg" alt="" width="120" height="180" loading="lazy" decoding="async">
+    <strong>半小时讲透第一性原理（轻思维）</strong>
+    <span>樊中恺</span>
+    <span>微信读书 · 已读 / ⭐⭐⭐</span>
+  </li>
+  <li>
+    <img src="https://cdn.weread.qq.com/weread/cover/94/cpplatform_e7ndufxuhppjnvvwdcwftl/t6_cpplatform_e7ndufxuhppjnvvwdcwftl1777261952.jpg" alt="" width="120" height="180" loading="lazy" decoding="async">
+    <strong>万千微尘纷坠心田：文学阅读的生命化</strong>
+    <span>张秋子</span>
+    <span>微信读书 · 已读 / ⭐⭐⭐⭐</span>
+  </li>
+  <li>
+    <img src="https://cdn.weread.qq.com/weread/cover/86/cpplatform_e1wvnlkxez6bq6ucipa9oy/t6_cpplatform_e1wvnlkxez6bq6ucipa9oy1762742145.jpg" alt="" width="120" height="180" loading="lazy" decoding="async">
+    <strong>动物农场</strong>
+    <span>【英】乔治·奥威尔</span>
+    <span>微信读书 · 已读 / ⭐⭐⭐⭐</span>
+  </li>
+  <li>
+    <img src="https://cdn.weread.qq.com/weread/cover/76/YueWen_33617657/t6_YueWen_33617657.jpg" alt="" width="120" height="180" loading="lazy" decoding="async">
+    <strong>平面国</strong>
+    <span>埃德温·艾勃特</span>
+    <span>微信读书 · 已读 / ⭐⭐⭐⭐</span>
+  </li>
+  <li>
+    <img src="https://wfqqreader-1252317822.image.myqcloud.com/cover/603/31855603/t6_31855603.jpg" alt="" width="120" height="180" loading="lazy" decoding="async">
+    <strong>莎乐美</strong>
+    <span>爱尔兰 王尔德</span>
+    <span>微信读书 · 已读 / ⭐⭐⭐</span>
+  </li>
+</ul>
 
 ---
 

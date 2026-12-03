@@ -36,3 +36,8 @@
 ehthumbs.db
 Thumbs.db
 
+
+# VitePress local build output
+node_modules/
+docs/.vitepress/cache/
+docs/.vitepress/dist/

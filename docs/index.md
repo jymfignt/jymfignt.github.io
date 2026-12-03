@@ -2,15 +2,15 @@
 layout: home
 
 hero:
-  name: "Hello, I'm Maini"
+  name: "Hello, I'm jing"
   text: "探索代码、系统设计与技术边界"
   tagline: "Building robust systems and clean code."
   actions:
     - theme: brand
-    - text: 查看作品集
+      text: 查看作品集
       link: /projects/
     - theme: alt
-    - text: 阅读文章
+      text: 阅读文章
       link: /posts/hello
 
 features:

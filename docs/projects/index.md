@@ -7,10 +7,10 @@ outline: deep
 
 这里收录了我独立主导或参与的核心工程项目，涵盖工业物联网、分布式账本、全栈应用及系统架构设计。点击任意项目卡片可查看详细的架构设计与实现亮点。
 
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-top: 24px;">
+<div class="site-card-grid">
 
   <!-- 项目 1 -->
-  <a href="./iiot-anomaly" style="text-decoration: none; border: 1px solid var(--vp-c-divider); border-radius: 12px; padding: 20px; transition: all 0.25s ease; display: flex; flex-direction: column; justify-content: space-between; background: var(--vp-c-bg-soft);">
+  <a href="./iiot-anomaly.html" class="site-card" style="text-decoration: none; border: 1px solid var(--vp-c-divider); border-radius: 12px; padding: 20px; transition: all 0.25s ease; display: flex; flex-direction: column; justify-content: space-between; background: var(--vp-c-bg-soft);">
     <div>
       <div style="font-size: 24px; margin-bottom: 8px;">🚀</div>
       <div style="font-weight: 700; color: var(--vp-c-brand-1); font-size: 18px; margin-bottom: 6px;">工业物联网时序异常检测与链上验证</div>
@@ -26,7 +26,7 @@ outline: deep
   </a>
 
   <!-- 项目 2 -->
-  <a href="./livestock-blockchain" style="text-decoration: none; border: 1px solid var(--vp-c-divider); border-radius: 12px; padding: 20px; transition: all 0.25s ease; display: flex; flex-direction: column; justify-content: space-between; background: var(--vp-c-bg-soft);">
+  <a href="./livestock-blockchain.html" class="site-card" style="text-decoration: none; border: 1px solid var(--vp-c-divider); border-radius: 12px; padding: 20px; transition: all 0.25s ease; display: flex; flex-direction: column; justify-content: space-between; background: var(--vp-c-bg-soft);">
     <div>
       <div style="font-size: 24px; margin-bottom: 8px;">💻</div>
       <div style="font-weight: 700; color: var(--vp-c-brand-1); font-size: 18px; margin-bottom: 6px;">畜牧业生物信息区块链监测系统</div>
@@ -42,7 +42,7 @@ outline: deep
   </a>
 
   <!-- 项目 3 -->
-  <a href="./editorial-uml" style="text-decoration: none; border: 1px solid var(--vp-c-divider); border-radius: 12px; padding: 20px; transition: all 0.25s ease; display: flex; flex-direction: column; justify-content: space-between; background: var(--vp-c-bg-soft);">
+  <a href="./editorial-uml.html" class="site-card" style="text-decoration: none; border: 1px solid var(--vp-c-divider); border-radius: 12px; padding: 20px; transition: all 0.25s ease; display: flex; flex-direction: column; justify-content: space-between; background: var(--vp-c-bg-soft);">
     <div>
       <div style="font-size: 24px; margin-bottom: 8px;">📚</div>
       <div style="font-weight: 700; color: var(--vp-c-brand-1); font-size: 18px; margin-bottom: 6px;">数字出版与编辑管理系统架构</div>
@@ -57,3 +57,8 @@ outline: deep
   </a>
 
 </div>
+
+## 公开代码项目
+
+- [CityHub 本地生活服务平台](./cityhub) · 优惠券秒杀、热点缓存与异步订单处理
+- [创作工坊 Writing Arena](./writing-arena) · Obsidian 灵感存档与论文研读插件
