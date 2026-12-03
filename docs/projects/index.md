@@ -64,3 +64,4 @@ outline: deep
 - [创作工坊 Writing Arena](./writing-arena) · Obsidian 灵感存档与论文研读插件
 - [PDF 图片图库生成器](https://github.com/jymfignt/repository1/tree/main/pdfAbstractImages-main) · 使用 Poppler 提取图片，再用 R 生成适合在 Obsidian 中浏览的 Markdown 图库索引
 - **旅行地图** · 用 Leaflet 播放旅行地点，按 GeoJSON 高亮可匹配的区域，其余地点使用坐标标记。 <a href="/travel-map/" target="_self">在线播放</a> · [GitHub 源码](https://github.com/jymfignt/repository1/tree/main/travel-map-main)
+- **理想工作模拟器** · 通过剧情选择体验不同职业路线，支持本地存档、读档和撤销。 <a href="/job-simulator/" target="_self">在线试玩</a> · [GitHub 源码](https://github.com/jymfignt/repository1/tree/main/game_starting-2D--main)

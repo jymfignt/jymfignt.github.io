@@ -26,6 +26,22 @@ jobs:
         run: npm install
       - name: Build with VitePress
         run: npm run docs:build
+      - name: Checkout tested simulator source
+        uses: actions/checkout@v4
+        with:
+          repository: jymfignt/repository1
+          ref: 7b59afd6c60db1ff57086aefe08c81d2460dec22
+          path: simulator-source
+          persist-credentials: false
+      - name: Build simulator for its Pages path
+        working-directory: simulator-source/game_starting-2D--main
+        run: |
+          npm ci
+          npm run build -- --base /job-simulator/
+      - name: Add simulator to Pages artifact
+        run: |
+          mkdir -p docs/.vitepress/dist/job-simulator
+          cp -R simulator-source/game_starting-2D--main/dist/. docs/.vitepress/dist/job-simulator/
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
