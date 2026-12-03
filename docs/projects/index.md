@@ -63,4 +63,4 @@ outline: deep
 - [CityHub 本地生活服务平台](./cityhub) · 优惠券秒杀、热点缓存与异步订单处理
 - [创作工坊 Writing Arena](./writing-arena) · Obsidian 灵感存档与论文研读插件
 - [PDF 图片图库生成器](https://github.com/jymfignt/repository1/tree/main/pdfAbstractImages-main) · 使用 Poppler 提取图片，再用 R 生成适合在 Obsidian 中浏览的 Markdown 图库索引
-- **旅行地图** · 用 Leaflet 播放旅行地点，按 GeoJSON 高亮可匹配的区域，其余地点使用坐标标记。 [在线播放](/travel-map/) · [GitHub 源码](https://github.com/jymfignt/repository1/tree/main/travel-map-main)
+- **旅行地图** · 用 Leaflet 播放旅行地点，按 GeoJSON 高亮可匹配的区域，其余地点使用坐标标记。 <a href="/travel-map/" target="_self">在线播放</a> · [GitHub 源码](https://github.com/jymfignt/repository1/tree/main/travel-map-main)
