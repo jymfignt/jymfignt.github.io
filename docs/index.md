@@ -12,6 +12,9 @@ hero:
     - theme: alt
       text: 阅读文章
       link: /posts/hello
+    - theme: alt
+      text: 正在学习
+      link: /posts/learning
 
 features:
   - icon: 🚀
