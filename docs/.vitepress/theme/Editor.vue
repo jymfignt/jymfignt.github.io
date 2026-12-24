@@ -25,7 +25,7 @@ const panel=ref(false), form=ref(false), revision=ref(0), query=ref('')
 const hasForm=computed(()=>text.value.startsWith('---') && /^(features|hero|records|resume):/m.test(text.value))
 const {theme}=useData()
 const pages=computed(()=>{
-  const sections=['posts','projects'].flatMap(k=>theme.value.sidebar['/'+k+'/'].items.filter(p=>p.link && !p.link.startsWith('/')).map(p=>[p.text,k+'/'+p.link+'.md']))
+  const sections=['posts','projects'].flatMap(k=>(k==='projects' ? theme.value.projectPages : theme.value.sidebar['/posts/'].items).filter(p=>p.link && !p.link.startsWith('/')).map(p=>[p.text,k+'/'+p.link+'.md']))
   return [['中文首页','index.md'],['项目卡片','projects/index.md'],['文艺角','arts/index.md'],['书籍','arts/books.md'],['影视','arts/reviews.md'],['音乐','arts/music.md'],['诗歌','arts/poems.md'],...sections].filter(a=>a.join(' ').toLowerCase().includes(query.value.toLowerCase()))
 })
 function manage(){
