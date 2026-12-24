@@ -1,42 +1,19 @@
 ---
 title: 读书与小说笔记
 outline: deep
+shelf: book
+fields: ["title", "author", "cover", "state", "rating", "date", "comment"]
+records:
+  - {"cover": "https://cdn.weread.qq.com/weread/cover/1/cpplatform_uajqymzfl9zyfcdgwbwnrk/t6_cpplatform_uajqymzfl9zyfcdgwbwnrk1775202839.jpg", "title": "半小时讲透第一性原理（轻思维）", "author": "樊中恺", "state": "微信读书 · 已读", "rating": 3}
+  - {"cover": "https://cdn.weread.qq.com/weread/cover/94/cpplatform_e7ndufxuhppjnvvwdcwftl/t6_cpplatform_e7ndufxuhppjnvvwdcwftl1777261952.jpg", "title": "万千微尘纷坠心田：文学阅读的生命化", "author": "张秋子", "state": "微信读书 · 已读", "rating": 4}
+  - {"cover": "https://cdn.weread.qq.com/weread/cover/86/cpplatform_e1wvnlkxez6bq6ucipa9oy/t6_cpplatform_e1wvnlkxez6bq6ucipa9oy1762742145.jpg", "title": "动物农场", "author": "【英】乔治·奥威尔", "state": "微信读书 · 已读", "rating": 4}
+  - {"cover": "https://cdn.weread.qq.com/weread/cover/76/YueWen_33617657/t6_YueWen_33617657.jpg", "title": "平面国", "author": "埃德温·艾勃特", "state": "微信读书 · 已读", "rating": 4}
+  - {"cover": "https://wfqqreader-1252317822.image.myqcloud.com/cover/603/31855603/t6_31855603.jpg", "title": "莎乐美", "author": "爱尔兰 王尔德", "state": "微信读书 · 已读", "rating": 3}
 ---
 
 # 📖 读书与小说记录
 
-<ul class="book-grid" aria-label="书单">
-  <li>
-    <img src="https://cdn.weread.qq.com/weread/cover/1/cpplatform_uajqymzfl9zyfcdgwbwnrk/t6_cpplatform_uajqymzfl9zyfcdgwbwnrk1775202839.jpg" alt="" width="120" height="180" loading="lazy" decoding="async">
-    <strong>半小时讲透第一性原理（轻思维）</strong>
-    <span>樊中恺</span>
-    <span>微信读书 · 已读 / ⭐⭐⭐</span>
-  </li>
-  <li>
-    <img src="https://cdn.weread.qq.com/weread/cover/94/cpplatform_e7ndufxuhppjnvvwdcwftl/t6_cpplatform_e7ndufxuhppjnvvwdcwftl1777261952.jpg" alt="" width="120" height="180" loading="lazy" decoding="async">
-    <strong>万千微尘纷坠心田：文学阅读的生命化</strong>
-    <span>张秋子</span>
-    <span>微信读书 · 已读 / ⭐⭐⭐⭐</span>
-  </li>
-  <li>
-    <img src="https://cdn.weread.qq.com/weread/cover/86/cpplatform_e1wvnlkxez6bq6ucipa9oy/t6_cpplatform_e1wvnlkxez6bq6ucipa9oy1762742145.jpg" alt="" width="120" height="180" loading="lazy" decoding="async">
-    <strong>动物农场</strong>
-    <span>【英】乔治·奥威尔</span>
-    <span>微信读书 · 已读 / ⭐⭐⭐⭐</span>
-  </li>
-  <li>
-    <img src="https://cdn.weread.qq.com/weread/cover/76/YueWen_33617657/t6_YueWen_33617657.jpg" alt="" width="120" height="180" loading="lazy" decoding="async">
-    <strong>平面国</strong>
-    <span>埃德温·艾勃特</span>
-    <span>微信读书 · 已读 / ⭐⭐⭐⭐</span>
-  </li>
-  <li>
-    <img src="https://wfqqreader-1252317822.image.myqcloud.com/cover/603/31855603/t6_31855603.jpg" alt="" width="120" height="180" loading="lazy" decoding="async">
-    <strong>莎乐美</strong>
-    <span>爱尔兰 王尔德</span>
-    <span>微信读书 · 已读 / ⭐⭐⭐</span>
-  </li>
-</ul>
+<Shelf />
 
 ---
 
@@ -57,3 +34,4 @@ outline: deep
 >我希望你们不要误以为我们猪这么做，是出于自私和特权。其实很多猪并不喜欢牛奶和苹果。我就不喜欢。我们拿这些东西，唯一的目的就是保持我们的健康。同志们，科学已经证明，牛奶和苹果富含我们猪维持健康所必需的成分。我们猪是脑力劳动者。整个农场的管理和组织工作都靠我们。我们日日夜夜都在守护着你们的幸福。我们喝那些牛奶、吃那些苹果，其实都是为了你们。
 
 >只有老本杰明称自己记得漫长生命中的每一个细节，而且他知道生活从来都没有也永远不会变得有多好或是多坏。他说饥饿、苦难与失望是生活永恒不变的规律。
+

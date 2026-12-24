@@ -1,3 +1,4 @@
+import Shelf from './Shelf.vue'
 import DefaultTheme from 'vitepress/theme'
 import { useData } from 'vitepress'
 import { h, defineAsyncComponent, onMounted, ref } from 'vue'
@@ -8,6 +9,7 @@ const curated = new Set(['hello','learning','2026-11-github-actions','cityhub-ca
 
 export default {
   extends: DefaultTheme,
+  enhanceApp({app}: any) { app.component('Shelf', Shelf) },
   Layout: {
     setup() {
       const { page, theme } = useData()
