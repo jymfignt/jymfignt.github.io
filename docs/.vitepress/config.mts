@@ -1,7 +1,33 @@
-import { writeFileSync } from 'node:fs'
+import { readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { defineConfig, createContentLoader } from 'vitepress'
 import { generateSidebar } from 'vitepress-sidebar'
+
+import { load } from 'js-yaml'
+
+// The editor needs all source files, including pages outside the portfolio.
+const projectPages = generateSidebar([{
+  documentRootPath: '/docs', scanStartPath: 'projects',
+  resolvePath: '/projects/', useTitleFromFileHeading: true
+}])['/projects/'].items
+
+const overview = readFileSync('docs/projects/index.md', 'utf8').replaceAll('\r\n', '\n')
+const { records } = load(overview.split('\n---\n')[0]) as {
+  records: { title:string, link?:string }[]
+}
+function entry(text:string, link?:string) {
+  const href = link?.replace(/^\.\//, '/projects/')
+  if (!href || !/^(https:\/\/|\/(?!\/))/.test(href)) return {text, link:'/projects/'}
+  if (href.startsWith('/projects/')) return { text, link:href }
+  return { text, link:href, target:href.startsWith('/') ? '_self' : '_blank', rel:'noopener' }
+}
+const publicProjects = overview.split('## 公开代码项目')[1]?.split('\n## ')[0] || ''
+const publicLinks = publicProjects.split('\n').flatMap(line => {
+  const md = line.match(/^- \[([^\]]+)\]\(([^)]+)\)/)
+  const demo = line.match(/^- \*\*(.+?)\*\*.*?<a href="([^"]+)"/)
+  const item = md || demo
+  return item ? [entry(item[1],item[2])] : []
+})
 
 export default defineConfig({
   title: 'jing',
@@ -44,7 +70,7 @@ export default defineConfig({
       ] },
       { text: 'English', link:'/projects/en' }
     ],
-    // 自动扫描 posts 和 projects 文件夹生成左侧目录
+    projectPages,
     sidebar: {
       ...generateSidebar([
         {
@@ -53,15 +79,15 @@ export default defineConfig({
           resolvePath: '/posts/',
           useTitleFromFileHeading: true, // 自动提取文章里的 # 标题作为侧边栏名字
           sortMenusByFrontmatterOrder: true
-        },
-        {
-          documentRootPath: '/docs',
-          scanStartPath: 'projects',
-          resolvePath: '/projects/',
-          useTitleFromFileHeading: true,
-          sortMenusByFrontmatterOrder: true
         }
       ]),
+      // Match these pages before the shared projects directory.
+      ...Object.fromEntries(['lab','now','profile','timeline','en'].map(name => ['/projects/'+name+'.md', []])),
+      '/projects/': [
+        {text:'作品集总览',link:'/projects/'},
+        {text:'核心项目',items:records.map(r=>entry(r.title,r.link))},
+        {text:'公开代码项目',items:publicLinks}
+      ],
       '/arts/': [{
         text: '文艺角',
         items: [
