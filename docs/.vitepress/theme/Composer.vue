@@ -68,6 +68,7 @@ watch(()=>props.locked,v=>{if(v) mode.value='source'})
     <template v-if="mode==='rich'">
       <button @mousedown.prevent @click="format('bold')"><b>粗体</b></button>
       <button @mousedown.prevent @click="format('italic')"><i>斜体</i></button>
+      <button @mousedown.prevent @click="format('formatBlock','h1')">H1</button>
       <button @mousedown.prevent @click="format('formatBlock','h2')">H2</button>
       <button @mousedown.prevent @click="format('insertUnorderedList')">列表</button>
       <button @mousedown.prevent @click="format('undo')">撤销</button>
