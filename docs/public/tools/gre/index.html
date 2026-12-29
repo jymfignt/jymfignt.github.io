@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GRE Issue 审题练习室 | Issue Workbench</title>
+<meta name="description" content="用四到五分钟梳理 GRE Issue 立场、论证与反例。免费中文提纲练习工具，支持本地题库、计时与复盘。">
+<style>
+*{box-sizing:border-box}body{background:#faf8f1;color:#292919;margin:auto;padding:22px 4% 60px;max-width:1190px;font:15px/1.6 system-ui,sans-serif;overflow-wrap:anywhere}
+header,.row,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between;margin-bottom:22px}strong{font: bold 23px Georgia}i{background:#ffcf36;border-radius:12px;padding:5px 10px;font-style:normal}
+button,input,select,textarea{font:inherit;color:inherit;background:white;border:1px solid #dedbcf;border-radius:10px;padding:9px 13px;max-width:100%;min-width:0}button,select,summary{cursor:pointer}button:hover,button:focus-visible{border-color:#976800;background:#fff1ae;color:#242419}button:active{transform:translateY(1px)}
+.dark,nav .active{background:#26271e;color:white;border-color:#26271e}.gold{background:#ffd44b;border-color:#ffd44b;font-weight:bold}
+section,aside,article{background:white;border:1px solid #e9e5d9;border-radius:20px;padding:clamp(16px,2vw,27px);margin-bottom:16px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px}aside{grid-column:2;grid-row:1;align-self:start;position:sticky;top:14px}
+#question{background:linear-gradient(115deg,#ffdf68,#fff0ae);border:none}h1{font:normal clamp(22px,2.5vw,30px)/1.32 Georgia;margin:15px 0;white-space:pre-wrap}h2{font-size:18px;margin:0 0 14px}
+small,footer,p{color:#686555}a{color:#604700}#dial{font: bold 48px/1.45 monospace;letter-spacing:-2px}progress{accent-color:#d99a04;width:100%;height:12px}
+#writing{font-size:14px}#writing h2{font-size:16px;margin-bottom:10px}#saved{font-size:12px;font-weight:400}
+#outline{font-size:15px;line-height:1.85;padding:15px 16px;min-height:clamp(280px,36vh,420px);background:#fffefa}
+#outline::placeholder{font-size:14px;color:#777363}#outline:focus{outline:2px solid #edbf32;outline-offset:2px}textarea{width:100%;display:block;margin-top:6px;resize:vertical;background:#fcfbf7;min-height:80px;font-size:16px}label{font-weight:550}label:has(input){font-weight:400}input{accent-color:#a37100}
+hr{border:none;border-top:1px solid #eee9da;margin:18px 0}.push{margin-left:auto}pre{white-space:pre-wrap;font:inherit}summary{padding:8px 0;font-weight:bold}#alert{background:#ffe4ba}#meta{font-weight:bold;letter-spacing:1px}details{margin:8px 0}
+@media(max-width:790px){main{display:flex;flex-direction:column;gap:0}aside{position:static;width:100%;padding:12px}#dial{font-size:32px}aside hr{margin:6px}nav button{padding:8px 10px}body{padding:15px 3%}header{gap:16px;margin-bottom:14px}aside details{margin:0}}
+</style>
+<header><strong><i>✎</i> Issue Workbench</strong><nav></nav></header>
+<div role="alert" id="alert"></div>
+<main id="practice">
+<aside>
+<div class="row"><b>今日练习</b><span class="push" id="today"></span></div>
+<progress id="bar"></progress>
+<div class="row"><div id="dial"></div><button class="dark push" id="run">开始计时</button></div>
+<div id="total"></div>
+<details><summary>计时与目标</summary>
+<label>每题 <select id="limit"><option value="240">4 分钟</option><option value="300">5 分钟</option></select></label>
+<p><select id="mode"><option value="time">倒计时</option><option value="count">按题数计时</option></select></p>
+<label>每日分钟 <input type="number" min="1" max="600" id="minutes"></label><br>
+<label>每日题数 <input type="number" min="1" max="999" id="goal"></label>
+<p>两个目标独立统计。每题 4 分钟，15 题约需 60 分钟。时间到可继续写，切换题目会暂停。</p>
+<button id="reset">重置本题计时</button></details>
+</aside>
+<div>
+<section id="question"><div class="row"><span id="meta"></span><button class="push" id="random">随机抽题</button><button id="next">下一题 →</button></div>
+<h1 lang="en" id="prompt"></h1><span id="instruction" lang="en"></span></section>
+<section id="writing"><h2>我的提纲　<small id="saved"></small></h2><textarea id="outline" aria-label="我的提纲" placeholder="在这里自由写下思路……&#10;&#10;题意与指令 · 立场 · 两条理由 · 具体例子 · 反方与让步"></textarea>
+<hr><h2>提交前自检</h2><div class="row" id="checks"></div>
+<hr><div class="row"><label>复盘标记 <select id="weak"></select></label><button class="gold push" id="done">完成并保存 ✓</button></div><p id="notice" role="status"></p></section>
+</div></main>
+<div id="pool" hidden><section><h2>我的题库</h2>
+<a href="https://www.ets.org/pdfs/gre/issue-pool.pdf" target="_blank" rel="noreferrer">ETS 官方 GRE Issue Pool ↗</a>
+<p>内置三道原创非官方示例。请仅导入有权使用的题目，包含英文任务指令。每行一题，格式为「原题号 | 标签 | 题干与指令」，也可直接输入一题，保留换行。</p>
+<textarea id="paste" placeholder="17 | 科技,公共政策 | …"></textarea>
+<div class="row"><input type="file" id="file" accept=".txt"><button class="gold" id="add">加入并练习</button></div></section>
+<section><input type="search" id="search" placeholder="搜索题号、标签或题干"><div id="list"></div></section></div>
+<div id="history" hidden><section class="row"><b>练习历史</b><select id="filter"></select></section><div id="logs"></div></div>
+<section id="data" hidden><h2>提纲导出</h2><p>导出所有已完成记录。需要反馈时，可自行挑选内容粘贴到 ChatGPT，请它指出逻辑缺口和反例。本站不评分、不生成作文。</p><div class="row" id="formats"></div>
+<hr><h2>换设备与备份</h2><p>完整备份包括题库、草稿、历史、目标和计时。换设备前请备份，恢复会覆盖本机数据。文件含个人记录，请勿公开上传。</p>
+<button id="backup" class="gold">下载完整备份</button> <label>恢复备份 <input type="file" id="restore" accept=".json"></label></section>
+<footer>GRE Issue 审题练习室　·　仅保存在当前浏览器，清除数据或移动本地文件前请备份。请一次只开一个练习标签页。</footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), key='gre-workbench.v1',day=()=>new Date().toLocaleDateString('sv-SE');
+const names=['题意与具体指令','我的立场','论证一','论证二','反方与让步','具体例子','英文关键词（选填）','写作计划（选填）'],
+checks=['立场回应了题干与指令','推理没有跳步','例子能支持论点','考虑了反例'],weak=['无需复盘','审题','立场','逻辑','例证','反例','表达'];
+function question(no,tag,text,demo=false){return {no,tag,text,demo,a:names.map(()=>''),c:checks.map(()=>false),w:0}}
+let s={v:1,q:[question('01','教育','Universities should give students academic credit for teaching a skill to someone outside the university.',true),question('02','城市','A city should measure the success of its public spaces by how often strangers interact there.',true),question('03','科技','Designers of digital tools should make it easy for users to see how much time each feature costs them.',true)],i:0,h:[],days:{},goal:15,minutes:40,mode:'time',limit:240,elapsed:0};
+try{s=JSON.parse(localStorage.getItem(key))||s}catch{$('alert').textContent='无法读取本地数据，请及时备份。'}
+const current=()=>s.q[s.i],count=()=>s.h.filter(r=>r.date===day()).length;
+function save(){try{localStorage.setItem(key,JSON.stringify(s));$('saved').textContent='已保存到本机'}catch{$('saved').textContent='未保存';$('alert').textContent='本地存储不可用或已满，请下载备份。'}}
+function el(parent,type,text,fn){let e=document.createElement(type);e.textContent=text;if(fn)e.onclick=fn;parent.append(e);return e}
+const pages=['practice','pool','history','data'];
+function show(i){pages.forEach((p,j)=>{$(p).hidden=i!==j;document.querySelector('nav').children[j].classList.toggle('active',i===j)});$('practice').style.display=i?'none':'';if(i)pause();if(i===1)list();if(i===2)historyList();scrollTo(0,0)}
+;['练习','题库','复盘','导出与备份'].forEach((t,i)=>el(document.querySelector('nav'),'button',t,()=>show(i)));
+weak.forEach((t,i)=>{el($('weak'),'option',t).value=i;el($('filter'),'option',i?t:'全部记录').value=i});
+$('weak').onchange=()=>{current().w=+$('weak').value;save()};
+// Leave existing eight-field drafts intact until the user edits the merged text.
+function outline(q){
+ if(q.unified===true&&q.a.slice(1).every(x=>!x))return q.a[0];
+ return q.a.map((v,i)=>v?names[i]+'　'+v:'').filter(Boolean).join('\n\n')
+}
+function render(){
+let q=current();$('meta').textContent=(q.demo?'原创示例 · 非官方':'本地题目')+'  #'+q.no+' · '+q.tag;
+$('prompt').textContent=q.text;$('instruction').textContent=q.demo?'Explain how far you agree, and examine a situation in which your position might be challenged.':'';
+$('checks').replaceChildren();$('weak').value=q.w;$('notice').textContent='';
+let box=$('outline');box.value=outline(q);box.scrollTop=0;
+box.oninput=()=>{q.a=names.map((_,i)=>i?'':box.value);q.unified=true;save()};
+checks.forEach((t,i)=>{let l=el($('checks'),'label',t),a=document.createElement('input');a.type='checkbox';l.prepend(a);a.checked=q.c[i];a.onchange=()=>{q.c[i]=a.checked;save()}});tick()}
+
+let start=0;
+function fmt(t){t=Math.ceil(Math.abs(t));return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')}
+function tick(){
+let now=Date.now(),d=day();
+if(start){let dt=Math.max(0,(now-start)/1000);s.elapsed+=dt;s.days[d]=(s.days[d]||0)+dt;start=now}
+let left=s.limit-s.elapsed,used=s.days[d]||0,n=count(),rem=s.minutes*60-used;
+$('today').textContent=n+' / '+s.goal+' 题 · '+Math.floor(used/60)+' 分钟';
+$('bar').value=s.mode==='time'?used/(s.minutes*60):n/s.goal;
+$('dial').textContent=(left<0?'+':'')+fmt(left);$('dial').style.color=left<=0?'#ad4218':'';
+$('total').textContent=s.mode==='time'?(rem<=0?'时间达标 · 已练 '+fmt(used):'今日剩余 '+fmt(rem)):(n>=s.goal?'题数达标':'还差 '+(s.goal-n)+' 题')+' · 已练 '+fmt(used);
+$('run').textContent=start?'暂停':s.elapsed?'继续':'开始计时'}
+function pause(){tick();start=0;tick();save()}
+setInterval(()=>{if(start)tick()},250);setInterval(()=>{if(start)save()},5000);addEventListener('pagehide',pause);
+$('run').onclick=()=>{if(start)pause();else{start=Date.now();tick()}};
+$('reset').onclick=()=>{pause();s.elapsed=0;tick();save()};
+for(let k of ['goal','minutes','mode','limit']){$(k).value=s[k];$(k).onchange=()=>{if($(k).value&&$(k).checkValidity())s[k]=k==='mode'?$(k).value:+$(k).value;$(k).value=s[k];tick();save()}}
+function go(i){pause();s.i=i;s.elapsed=0;save();render();show(0)}
+$('next').onclick=()=>go((s.i+1)%s.q.length);
+$('random').onclick=()=>go((s.i+1+Math.floor(Math.random()*(s.q.length-1)))%s.q.length);
+$('done').onclick=()=>{
+let q=current();if(!q.a.some(x=>x.trim())){$('notice').textContent='先写一点自己的想法。';return}
+pause();s.h.unshift({...q,i:s.i,date:day(),seconds:Math.round(s.elapsed)});
+s.q[s.i]=question(q.no,q.tag,q.text,q.demo);go((s.i+1)%s.q.length);$('notice').textContent='上一题已收进复盘。'};
+function list(){$('list').replaceChildren();s.q.forEach((q,i)=>{let t='#'+q.no+' · '+q.tag+'  '+q.text;if(!t.toLowerCase().includes($('search').value.toLowerCase().trim()))return;let r=el($('list'),'p',(q.demo?'原创非官方 · ':'')+t);el(r,'button',q.a.some(Boolean)?'继续草稿':'练习',()=>go(i))})}
+$('search').oninput=list;
+$('file').onchange=async e=>{if(e.target.files.length)$('paste').value=await e.target.files[0].text()};
+$('add').onclick=()=>{let t=$('paste').value.trim();if(!t)return alert('请先输入题目');
+let rows=t.split(/\r?\n/).filter(x=>x.trim()).map(x=>x.split('|').map(y=>y.trim()));
+if(!t.includes('|'))rows=[[String(s.q.length+1),'自选',t]];
+if(rows.some(x=>x.length!==3||!x[0]||!x[2]))return alert('每行请用两个 | 分隔题号、标签和题目。');
+let i=s.q.length;s.q=s.q.concat(rows.map(x=>question(...x)));$('paste').value=$('file').value='';go(i)};
+const header=['日期','题号','标签','题目','秒数','复盘','已自检','我的提纲'],row=r=>[r.date,r.no,r.tag,r.text,r.seconds,weak[r.w],checks.filter((_,i)=>r.c[i]).join('、'),outline(r)];
+function plain(r){return row(r).map((x,i)=>header[i]+'　'+x).join('\n')}
+function historyList(){let box=$('logs');box.replaceChildren();for(let r of s.h){if(+$('filter').value&&r.w!==+$('filter').value)continue;
+let art=el(box,'article',''),d=el(art,'details','');el(d,'summary',r.date+' · #'+r.no+' · '+weak[r.w]+' · '+fmt(r.seconds));el(d,'pre',plain(r));el(art,'button','重练此题',()=>go(r.i))}
+if(!box.children.length)el(box,'p','还没有匹配的记录。完成一题后在这里查看提纲。')}
+$('filter').onchange=historyList;
+function download(name,body){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([body],{type:'application/octet-stream'}));a.download='issue-'+day()+'-'+name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+function csv(x){return '"'+String(x).replace(/^\s*[=+@-]/,"'$&").replaceAll('"','""')+'"'}
+for(let f of ['Markdown','CSV','JSON','TXT'])el($('formats'),'button',f,()=>{
+if(!s.h.length)return alert('完成一题后即可导出。');
+let body=f==='CSV'?'\ufeff'+[header,...s.h.map(row)].map(a=>a.map(csv).join(',')).join('\r\n'):f==='JSON'?JSON.stringify(s.h,null,2):s.h.map(r=>f==='Markdown'?'## Issue '+r.no+'\n\n'+plain(r).replaceAll('\n','  \n'):plain(r)).join('\n\n---\n\n');
+download('outlines.'+(f==='Markdown'?'md':f.toLowerCase()),body)});
+$('backup').onclick=()=>download('backup.json',JSON.stringify(s));
+$('restore').onchange=async e=>{
+if(!e.target.files.length)return;
+try{let b=JSON.parse(await e.target.files[0].text()),str=x=>typeof x==='string',num=x=>Number.isFinite(x)&&x>=0,
+valid=q=>[q.no,q.tag,q.text].every(str)&&typeof q.demo==='boolean'&&Array.isArray(q.a)&&q.a.length===8&&q.a.every(str)&&Array.isArray(q.c)&&q.c.length===4&&q.c.every(x=>typeof x==='boolean')&&Number.isInteger(q.w)&&!!weak[q.w],
+idx=i=>Number.isInteger(i)&&i>=0&&i<b.q.length;
+if(!(b.v===1&&Array.isArray(b.q)&&idx(b.i)&&b.q.every(valid)&&Array.isArray(b.h)&&b.h.every(r=>valid(r)&&idx(r.i)&&str(r.date)&&num(r.seconds))&&b.days&&typeof b.days==='object'&&!Array.isArray(b.days)&&Object.values(b.days).every(num)&&num(b.elapsed)&&[240,300].includes(b.limit)&&['time','count'].includes(b.mode)&&[b.goal,b.minutes].every(n=>Number.isInteger(n)&&n>0)))throw Error();
+if(confirm('用备份中的 '+b.q.length+' 道题和 '+b.h.length+' 条记录覆盖当前数据？')){localStorage.setItem(key,JSON.stringify(b));s=b;location.reload()}
+}catch{alert('请检查完整备份格式及本地可用空间。')}finally{e.target.value=''}};
+render();show(0);
+</script></html>
