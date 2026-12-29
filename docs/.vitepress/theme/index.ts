@@ -1,3 +1,4 @@
+import Piano from './Piano.vue'
 import Shelf from './Shelf.vue'
 import DefaultTheme from 'vitepress/theme'
 import { useData } from 'vitepress'
@@ -19,6 +20,7 @@ export default {
         try { tools.value ||= localStorage.getItem('jing:tools') === '1' } catch {}
       })
       return () => h(DefaultTheme.Layout, null, {
+        'nav-bar-content-after': () => h(Piano),
         'layout-bottom': () => tools.value ? h(Editor) : null,
         'doc-after': () => {
           if (page.value.relativePath !== 'posts/hello.md') return
